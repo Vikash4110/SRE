@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Modern Website Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            perspective: 1000px;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #f97316, #ea580c);
+            border-radius: 12px;
+            animation: float3d 6s ease-in-out infinite;
+            opacity: 0.8;
+        }
+        
+        .shape-1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .shape-2 { top: 30%; right: 15%; animation-delay: 1s; transform: rotate(45deg); }
+        .shape-3 { bottom: 25%; left: 20%; animation-delay: 2s; border-radius: 50%; }
+        .shape-4 { bottom: 35%; right: 10%; animation-delay: 3s; }
+        
+        @keyframes float3d {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotateX(10deg) rotateY(10deg);
+            }
+            50% {
+                transform: translateY(-40px) rotateX(0deg) rotateY(20deg);
+            }
+            75% {
+                transform: translateY(-20px) rotateX(-10deg) rotateY(10deg);
+            }
+        }
+        
+        .content {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #f97316, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse3d 2s infinite;
+        }
+        
+        @keyframes pulse3d {
+            0%, 100% {
+                transform: scale(1) translateZ(0px);
+                text-shadow: 0 0 0 rgba(249, 115, 22, 0.7);
+            }
+            50% {
+                transform: scale(1.05) translateZ(10px);
+                text-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+            }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .floating-shape {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .card:hover {
+                transform: translateY(-5px) rotateX(2deg);
+            }
+            
+            @keyframes float3d {
+                0%, 100% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-15px);
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="floating-shape shape-4"></div>
+        
+        <div class="content">
+            <h1 class="title">Modern 3D Website</h1>
+            <p style="font-size: 1.5rem; margin-bottom: 2rem;">
+                Experience the future of web design with Three.js
+            </p>
+            <button style="
+                background: linear-gradient(45deg, #f97316, #ea580c);
+                color: white;
+                border: none;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                font-size: 1.1rem;
+                cursor: pointer;
+                transform-style: preserve-3d;
+                transition: transform 0.3s ease;
+            " onmouseover="this.style.transform='scale(1.05) translateZ(10px)'" 
+               onmouseout="this.style.transform='scale(1) translateZ(0px)'">
+                Explore 3D Effects
+            </button>
+        </div>
+    </div>
+    
+    <div class="section">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card">
+                <h3 style="color: #f97316; margin-bottom: 1rem;">3D Floating Geometry</h3>
+                <p>Interactive 3D shapes that float and rotate in space, creating depth and movement.</p>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: #f97316; margin-bottom: 1rem;">Scroll-Triggered Effects</h3>
+                <p>Elements slide in from different directions as you scroll, creating engaging animations.</p>
+            </div>
+            
+            <div class="card">
+                <h3 style="color: #f97316; margin-bottom: 1rem;">Mobile-First Design</h3>
+                <p>Optimized 3D effects that work smoothly across all devices and screen sizes.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Add some interactive particle effects
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.floating-shape');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.5;
+                const x = (mouseX - 0.5) * speed * 20;
+                const y = (mouseY - 0.5) * speed * 20;
+                
+                shape.style.transform += ` translate(${x}px, ${y}px)`;
+            });
+        });
+        
+        // Scroll-triggered animations
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.card');
+            const scrollY = window.scrollY;
+            
+            cards.forEach((card, index) => {
+                const offset = scrollY * 0.1 * (index + 1);
+                card.style.transform = `translateY(${-offset}px) rotateY(${offset * 0.1}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>
