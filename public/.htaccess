@@ -1,0 +1,40 @@
+# Enable URL rewriting
+RewriteEngine On
+
+# Handle direct image access - redirect to main page with proper meta tags
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_URI} \.(png|jpg|jpeg|gif|webp|avif)$ [NC]
+RewriteCond %{HTTP_ACCEPT} text/html [NC]
+RewriteRule ^(.*)$ / [L,R=302]
+
+# Set proper caching for images
+<FilesMatch "\.(png|jpg|jpeg|gif|webp|avif|ico)$">
+    Header set Cache-Control "public, max-age=31536000"
+    Header set Expires "Thu, 31 Dec 2024 23:59:59 GMT"
+</FilesMatch>
+
+# Set proper caching for CSS and JS
+<FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000"
+    Header set Expires "Thu, 31 Dec 2024 23:59:59 GMT"
+</FilesMatch>
+
+# Set proper caching for HTML
+<FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=3600"
+    Header set Expires "Thu, 31 Dec 2024 23:59:59 GMT"
+</FilesMatch>
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Remove www from URL (optional - uncomment if you want to force non-www)
+# RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+# RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Security headers
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
