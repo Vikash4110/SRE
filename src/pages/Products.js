@@ -50,7 +50,7 @@ const Products = () => {
         'Marine applications'
       ],
       tags: ['OEM Certified', 'Used in Indian Railways', 'Fire Rated'],
-      image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=300&fit=crop&crop=center',
+      image: '/images/products/roxtec/cable%20transit%20systems.png',
       rating: 4.9,
       price: 'Contact for Quote'
     },
@@ -74,7 +74,7 @@ const Products = () => {
         'Cable management'
       ],
       tags: ['OEM Certified', 'Versatile', 'Chemical Resistant'],
-      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop&crop=center',
+      image: '/images/products/roxtec/multi%20diameter%20seals.png',
       rating: 4.8,
       price: 'Contact for Quote'
     },
@@ -100,7 +100,7 @@ const Products = () => {
         'Safety systems'
       ],
       tags: ['OEM Certified', 'High Precision', 'Railway Approved'],
-      image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=300&fit=crop&crop=center',
+      image: '/images/products/danfoss/aks-3000-pressure-sensors.png',
       rating: 4.9,
       price: 'Contact for Quote'
     },
@@ -124,7 +124,7 @@ const Products = () => {
         'Safety interlocks'
       ],
       tags: ['OEM Certified', 'Reliable', 'Industrial Grade'],
-      image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=300&fit=crop&crop=center',
+      image: '/images/products/danfoss/pressure%20switches.png',
       rating: 4.7,
       price: 'Contact for Quote'
     },
@@ -150,38 +150,64 @@ const Products = () => {
         'System protection'
       ],
       tags: ['OEM Certified', 'High Sensitivity', 'Compact'],
-      image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=300&fit=crop&crop=center',
+      image: '/images/products/beck/differential%20pressure%20switch.png',
       rating: 4.8,
       price: 'Contact for Quote'
     },
+
+    // Danfoss Products
     {
       id: 6,
-      category: 'beck',
-      brand: 'Beck',
-      name: 'Flow Switches',
-      model: '985 Series',
-      description: 'Reliable flow monitoring switches for liquid and gas applications.',
+      category: 'danfoss',
+      brand: 'Danfoss',
+      name: 'Thermostatic Expansion Valve',
+      model: 'TU/TC Series - 068U2075',
+      description: 'High-performance thermostatic expansion valve for R22/R407C refrigerants with external equalization and adjustable superheat setting.',
       features: [
-        'No moving parts',
-        'Self-cleaning design',
-        'Wide flow range',
-        'Maintenance-free'
+        'Temperature range: -40°C to +10°C',
+        'Orifice capacity: 16 kW (4.5 TR)',
+        'External pressure equalization',
+        'Adjustable superheat setting'
       ],
       applications: [
-        'Cooling systems',
-        'Lubrication monitoring',
-        'Process control',
-        'Safety systems'
+        'Commercial refrigeration',
+        'Air conditioning systems',
+        'Heat pump applications',
+        'Industrial cooling'
       ],
-      tags: ['OEM Certified', 'Maintenance-Free', 'Versatile'],
-      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop&crop=center',
-      rating: 4.6,
+      tags: ['OEM Certified', 'High Capacity', 'Adjustable'],
+      image: '/images/products/danfoss/Thermostatic%20expansion%20valve.png',
+      rating: 4.9,
+      price: 'Contact for Quote'
+    },
+    {
+      id: 7,
+      category: 'danfoss',
+      brand: 'Danfoss',
+      name: 'Hermetic Filter Drier',
+      model: 'DCL Series - 023Z503291',
+      description: 'Premium hermetic filter drier with 16 cu.in. capacity, copper construction for reliable moisture and contaminant removal.',
+      features: [
+        '16 cu.in. filter capacity',
+        'Copper construction',
+        'Hermetic sealing',
+        'High filtration efficiency'
+      ],
+      applications: [
+        'Refrigeration systems',
+        'Air conditioning units',
+        'Heat pump installations',
+        'Commercial cooling'
+      ],
+      tags: ['OEM Certified', 'High Capacity', 'Copper Built'],
+      image: '/images/products/danfoss/Hermetic%20filter%20drier.png',
+      rating: 4.8,
       price: 'Contact for Quote'
     },
 
     // Daspass Products
     {
-      id: 7,
+      id: 8,
       category: 'daspass',
       brand: 'Daspass',
       name: 'Industrial Heater Elements',
@@ -200,12 +226,12 @@ const Products = () => {
         'Temperature control'
       ],
       tags: ['OEM Certified', 'Energy Efficient', 'Custom Available'],
-      image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=400&h=300&fit=crop&crop=center',
+      image: '/images/products/daspass/heating%20element.png',
       rating: 4.7,
       price: 'Contact for Quote'
     },
     {
-      id: 8,
+      id: 9,
       category: 'daspass',
       brand: 'Daspass',
       name: 'Railway Heater Systems',
@@ -224,7 +250,7 @@ const Products = () => {
         'Equipment protection'
       ],
       tags: ['OEM Certified', 'Railway Certified', 'Weather Resistant'],
-      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop&crop=center',
+      image: '/images/products/daspass/railway%20heating%20system.png',
       rating: 4.9,
       price: 'Contact for Quote'
     }
@@ -279,7 +305,7 @@ const Products = () => {
             <div className="grid grid-2-4 grid-responsive max-w-2xl mx-auto">
               {[
                 { number: '4', label: 'OEM Partners' },
-                { number: '50+', label: 'Product Lines' },
+                { number: '9', label: 'Product Lines' },
                 { number: '100%', label: 'Certified' },
                 { number: '25+', label: 'Years Experience' }
               ].map((stat, index) => (
@@ -342,7 +368,7 @@ const Products = () => {
       </section>
 
       {/* Products Grid */}
-      <section className="section-padding bg-gray-50">
+      <section className="section-padding bg-gradient-to-br from-gray-50 to-gray-100">
         <div className="container-custom">
           <AnimatePresence mode="wait">
             <motion.div
@@ -350,29 +376,36 @@ const Products = () => {
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="grid grid-1-2-3 grid-responsive"
+              className="grid grid-1-2-3 grid-responsive gap-6 sm:gap-8"
             >
               {filteredProducts.map((product) => (
                 <motion.div
                   key={product.id}
                   variants={cardVariants}
                   layout
-                  className="card overflow-hidden group"
+                  className="card overflow-hidden group bg-white shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-primary-200 hover:-translate-y-1"
                 >
                   {/* Product Image */}
-                  <div className="relative h-40 sm:h-48 bg-gray-200 overflow-hidden">
+                  <div className="relative h-44 sm:h-52 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
                     <img
                       src={product.image}
                       alt={`${product.brand} ${product.name}`}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="w-full h-full object-contain transition-all duration-300 group-hover:scale-110 p-2"
                       onError={(e) => {
                         // Fallback to gradient background if image fails to load
+                        console.log(`Image failed to load: ${product.image}`);
                         e.target.style.display = 'none';
                         e.target.nextSibling.style.display = 'flex';
                       }}
+                      onLoad={() => {
+                        console.log(`Image loaded successfully: ${product.image}`);
+                      }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center" style={{display: 'none'}}>
-                      <span className="text-lg sm:text-2xl font-bold text-white">{product.brand}</span>
+                      <div className="text-center">
+                        <div className="text-2xl sm:text-3xl font-bold text-white mb-2">{product.brand}</div>
+                        <div className="text-sm sm:text-base text-primary-100">{product.name}</div>
+                      </div>
                     </div>
                     
                     {/* Tags Overlay */}
@@ -380,7 +413,7 @@ const Products = () => {
                       {product.tags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="inline-block px-2 py-1 bg-white/90 text-xs font-medium text-gray-800 rounded-full"
+                          className="inline-block px-2 py-1 bg-white/95 text-xs font-medium text-gray-800 rounded-full shadow-sm"
                         >
                           {tag}
                         </span>
@@ -388,7 +421,7 @@ const Products = () => {
                     </div>
 
                     {/* Rating */}
-                    <div className="absolute top-2 sm:top-4 right-2 sm:right-4 flex items-center space-x-1 bg-white/90 px-2 py-1 rounded-full">
+                    <div className="absolute top-2 sm:top-4 right-2 sm:right-4 flex items-center space-x-1 bg-white/95 px-2 py-1 rounded-full shadow-sm">
                       <Star className="w-3 h-3 text-yellow-500 fill-current" />
                       <span className="text-xs font-medium text-gray-800">{product.rating}</span>
                     </div>
@@ -396,40 +429,43 @@ const Products = () => {
 
                   {/* Product Info */}
                   <div className="p-4 sm:p-6">
-                    <div className="flex items-center justify-between mb-2 sm:mb-3">
-                      <span className="text-xs sm:text-sm font-medium text-primary-600">{product.brand}</span>
-                      <span className="text-xs text-gray-500">{product.model}</span>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs sm:text-sm font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded-full">{product.brand}</span>
+                      <span className="text-xs text-gray-500 font-mono bg-gray-100 px-2 py-1 rounded">{product.model}</span>
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-display font-semibold text-gray-900 mb-2 sm:mb-3 group-hover:text-primary-600 transition-colors">
+                    <h3 className="text-lg sm:text-xl font-display font-semibold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors line-clamp-2">
                       {product.name}
                     </h3>
 
-                    <p className="text-gray-600 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+                    <p className="text-gray-600 text-xs sm:text-sm mb-4 leading-relaxed line-clamp-3">
                       {product.description}
                     </p>
 
                     {/* Key Features */}
-                    <div className="mb-3 sm:mb-4">
-                      <h4 className="text-xs sm:text-sm font-semibold text-gray-900 mb-2">Key Features:</h4>
-                      <div className="space-y-1">
+                    <div className="mb-4">
+                      <h4 className="text-xs sm:text-sm font-semibold text-gray-900 mb-2 flex items-center">
+                        <CheckCircle className="w-3 h-3 text-green-500 mr-1" />
+                        Key Features:
+                      </h4>
+                      <div className="space-y-1.5">
                         {product.features.slice(0, 3).map((feature, index) => (
-                          <div key={index} className="flex items-center space-x-2">
-                            <CheckCircle className="w-3 h-3 text-green-500 flex-shrink-0" />
-                            <span className="text-xs text-gray-600">{feature}</span>
+                          <div key={index} className="flex items-start space-x-2">
+                            <div className="w-1.5 h-1.5 bg-primary-400 rounded-full mt-1.5 flex-shrink-0"></div>
+                            <span className="text-xs text-gray-600 leading-relaxed">{feature}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
                     {/* Applications */}
-                    <div className="mb-4 sm:mb-6">
+                    <div className="mb-5">
                       <h4 className="text-xs sm:text-sm font-semibold text-gray-900 mb-2">Applications:</h4>
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex flex-wrap gap-1.5">
                         {product.applications.slice(0, 3).map((app, index) => (
                           <span
                             key={index}
-                            className="px-2 py-1 bg-gray-100 text-xs text-gray-600 rounded-full"
+                            className="px-2.5 py-1 bg-gray-50 text-xs text-gray-600 rounded-md border border-gray-200"
                           >
                             {app}
                           </span>
@@ -437,24 +473,26 @@ const Products = () => {
                       </div>
                     </div>
 
-                    {/* Price and CTA */}
-                    <div className="flex items-center justify-between pt-3 sm:pt-4 border-t">
-                      <div>
-                        <span className="text-xs sm:text-sm text-gray-500">Price:</span>
-                        <div className="font-semibold text-gray-900 text-sm sm:text-base">{product.price}</div>
-                      </div>
-                      
-                      <div className="flex space-x-2">
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          className="px-3 sm:px-4 py-2 bg-primary-500 text-white text-xs sm:text-sm font-medium rounded-lg hover:bg-primary-600 transition-colors flex items-center space-x-1"
-                        >
-                          <span>Details</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </motion.button>
-                      </div>
-                    </div>
+                                         {/* Price and CTA */}
+                     <div className="pt-4 border-t border-gray-100">
+                       <div className="flex items-center justify-between">
+                         <div>
+                           <span className="text-xs text-gray-500">Price:</span>
+                           <div className="font-semibold text-gray-900 text-sm sm:text-base">{product.price}</div>
+                         </div>
+                         
+                         <Link to="/quote">
+                           <motion.button
+                             whileHover={{ scale: 1.05 }}
+                             whileTap={{ scale: 0.95 }}
+                             className="px-3 py-2 bg-primary-500 text-white text-xs font-medium rounded-lg hover:bg-primary-600 transition-all duration-300 flex items-center space-x-1 shadow-sm hover:shadow-md"
+                           >
+                             <span>Get Quote</span>
+                             <ArrowRight className="w-3 h-3" />
+                           </motion.button>
+                         </Link>
+                       </div>
+                     </div>
                   </div>
                 </motion.div>
               ))}
@@ -505,14 +543,6 @@ const Products = () => {
                   <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </motion.button>
               </Link>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="border-2 border-white text-white hover:bg-white hover:text-primary-600 font-semibold py-3 px-6 sm:py-4 sm:px-8 rounded-lg transition-all duration-300 inline-flex items-center justify-center min-w-[160px]"
-              >
-                <ExternalLink className="mr-2 w-4 h-4 sm:w-5 sm:h-5" />
-                Technical Support
-              </motion.button>
             </div>
           </motion.div>
         </div>

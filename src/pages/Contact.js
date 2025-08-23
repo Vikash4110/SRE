@@ -178,9 +178,9 @@ const Contact = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="card p-8 text-center group"
+                className="card p-8 text-left group"
               >
-                <div className="w-16 h-16 bg-primary-500 rounded-xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-16 h-16 bg-primary-500 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   <info.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-display font-semibold text-gray-900 mb-4">
@@ -227,28 +227,18 @@ const Contact = () => {
               className="card overflow-hidden"
             >
               <div className="h-96 bg-gray-200 relative">
-                {/* Embedded Map Placeholder */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
-                  <div className="text-center text-white">
-                    <MapPin className="w-16 h-16 mx-auto mb-4" />
-                    <h3 className="text-2xl font-bold mb-2">Interactive Map</h3>
-                    <p className="text-primary-100">
-                      Kapurthala Head Office<br />
-                      Dubey niwas near chinnmastika dham mandir<br />
-                      narotam vihar (Sant Pura), Kapurthala Punjab - 144601
-                    </p>
-                  </div>
-                </div>
-                
-                {/* Map Controls */}
-                <div className="absolute top-4 right-4 space-y-2">
-                  <button className="w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-gray-700 hover:bg-gray-50">
-                    +
-                  </button>
-                  <button className="w-10 h-10 bg-white rounded-lg shadow-lg flex items-center justify-center text-gray-700 hover:bg-gray-50">
-                    -
-                  </button>
-                </div>
+                {/* Google Maps Embed */}
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3406.420237757301!2d75.36907694179143!3d31.37497421200749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391a498aa907c721%3A0x8fc33d14fa1e3ec5!2sSHREE%20RADHE%20ENGINEERS!5e0!3m2!1sen!2sin!4v1755847438205!5m2!1sen!2sin" 
+                  width="100%" 
+                  height="100%" 
+                  style={{border:0}} 
+                  allowFullScreen="" 
+                  loading="lazy" 
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="SHREE RADHE ENGINEERS Location"
+                  className="absolute inset-0"
+                />
               </div>
               
               <div className="p-6">
@@ -258,14 +248,17 @@ const Contact = () => {
                 <p className="text-gray-600 mb-4">
                   Easily accessible by road transport. Located near chinnmastika dham mandir.
                 </p>
-                <motion.button
+                <motion.a
+                  href="https://maps.app.goo.gl/MGY5D8fWq7UwekiFA"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="btn-primary inline-flex items-center"
                 >
                   <Globe className="mr-2 w-4 h-4" />
                   Get Directions
-                </motion.button>
+                </motion.a>
               </div>
             </motion.div>
 
@@ -293,14 +286,14 @@ const Contact = () => {
                     </div>
                   </div>
                   
-                  <div className="space-y-3">
+                  <div className="space-y-3 text-left">
                     <div className="flex items-start space-x-3">
-                      <MapPin className="w-5 h-5 text-gray-400 mt-0.5" />
-                      <span className="text-gray-600 text-sm">{location.address}</span>
+                      <MapPin className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-600 text-sm leading-relaxed">{location.address}</span>
                     </div>
                     
                     <div className="flex items-center space-x-3">
-                      <Phone className="w-5 h-5 text-gray-400" />
+                      <Phone className="w-5 h-5 text-gray-400 flex-shrink-0" />
                       <span className="text-gray-600 text-sm">{location.phone}</span>
                     </div>
                     

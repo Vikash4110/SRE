@@ -7,6 +7,8 @@ import {
   Phone, 
   MapPin, 
   Linkedin, 
+  Facebook,
+  Instagram,
   ArrowUp
 } from 'lucide-react';
 
@@ -33,9 +35,13 @@ const Footer = () => {
               <motion.div
                 whileHover={{ rotate: 360 }}
                 transition={{ duration: 0.5 }}
-                className="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-r from-primary-500 to-primary-600 rounded-lg flex items-center justify-center"
+                className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-lg flex items-center justify-center p-1"
               >
-                <Zap className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
+                <img 
+                  src="/SRE_LOGO.png" 
+                  alt="SRE Logo" 
+                  className="w-full h-full object-contain"
+                />
               </motion.div>
               <div className="flex flex-col">
                 <span className="font-display font-bold text-lg sm:text-xl text-white">
@@ -64,10 +70,12 @@ const Footer = () => {
                 <Phone className="w-4 h-4 text-primary-500 flex-shrink-0" />
                 <span className="text-gray-400 text-sm sm:text-base">+91 88475-18402</span>
               </div>
-              <div className="flex items-center justify-center sm:justify-start space-x-2 sm:space-x-3">
-                <MapPin className="w-4 h-4 text-primary-500 flex-shrink-0" />
-                <span className="text-gray-400 text-sm sm:text-base">Kapurthala, Punjab</span>
-              </div>
+                             <div className="flex items-start justify-center sm:justify-start space-x-2 sm:space-x-3">
+                 <MapPin className="w-4 h-4 text-primary-500 flex-shrink-0 mt-1" />
+                 <span className="text-gray-400 text-sm sm:text-base leading-relaxed">
+                   Dubey Niwas, Near Chinnmastika Dham Mandir, Narotam Vihar (Sant Pura), Kapurthala, Punjab - 144601, India
+                 </span>
+               </div>
             </div>
           </div>
 
@@ -86,8 +94,26 @@ const Footer = () => {
               ))}
             </div>
 
-            {/* Social Link - LinkedIn Only */}
-            <div className="flex justify-center sm:justify-start">
+            {/* Social Links */}
+            <div className="flex justify-center sm:justify-start space-x-3">
+              <motion.a
+                href="#"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                className="w-10 h-10 bg-secondary-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-primary-400 hover:bg-secondary-700 transition-all duration-300"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+              </motion.a>
+              <motion.a
+                href="#"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+                className="w-10 h-10 bg-secondary-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-primary-400 hover:bg-secondary-700 transition-all duration-300"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </motion.a>
               <motion.a
                 href="#"
                 whileHover={{ scale: 1.1 }}
@@ -109,7 +135,7 @@ const Footer = () => {
             
             {/* Copyright - Mobile First */}
             <div className="text-gray-400 text-xs sm:text-sm text-center sm:text-left">
-              © 2024 SHREE RADHE ENGINEERS. All rights reserved.
+              © 2025 SHREE RADHE ENGINEERS. All rights reserved.
             </div>
             
             {/* Legal Links - Mobile Stacked */}

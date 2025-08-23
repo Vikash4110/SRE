@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Play, Shield, Award, Users, Zap, Train, Factory, Settings } from 'lucide-react';
 import { useMousePosition } from '../utils/mouseTracking';
 
@@ -8,7 +9,7 @@ const Hero = () => {
   
   const stats = [
     { icon: Shield, value: '15+', label: 'Years Experience' },
-    { icon: Award, value: '200+', label: 'Projects Completed' },
+    { icon: Award, value: '50+', label: 'Projects Completed' },
     { icon: Users, value: '10+', label: 'Expert Team' },
     { icon: Zap, value: '98%', label: 'Client Satisfaction' }
   ];
@@ -164,40 +165,31 @@ const Hero = () => {
             transition={{ duration: 1, delay: 1.0 }}
             className="flex flex-col xs:flex-row gap-4 sm:gap-6 justify-center mb-12 sm:mb-16 px-4 sm:px-0"
           >
-            <motion.button
-              whileHover={{ 
-                scale: 1.05, 
-                boxShadow: "0 20px 40px rgba(255, 107, 53, 0.3)",
-                y: -2
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="btn-primary-lg inline-flex items-center justify-center group relative overflow-hidden min-w-[200px]"
-            >
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-primary-600 to-primary-500"
+                        <Link to="/products">
+              <motion.button
                 whileHover={{ 
-                  scale: 1.1
+                  scale: 1.05,
+                  boxShadow: "0 20px 40px rgba(255, 107, 53, 0.3)",
+                  y: -2
                 }}
-                transition={{ duration: 0.3 }}
-              />
-              <span className="relative z-10 flex items-center">
-                Explore Industrial Solutions
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </motion.button>
+                whileTap={{ scale: 0.95 }}
+                className="btn-primary-lg inline-flex items-center justify-center group relative overflow-hidden min-w-[200px]"
+              >
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-primary-600 to-primary-500"
+                  whileHover={{ 
+                    scale: 1.1
+                  }}
+                  transition={{ duration: 0.3 }}
+                />
+                <span className="relative z-10 flex items-center">
+                  Explore Industrial Solutions
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </motion.button>
+            </Link>
             
-            <motion.button
-              whileHover={{ 
-                scale: 1.05,
-                backgroundColor: "rgba(255, 255, 255, 0.1)",
-                y: -2
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="btn-secondary-lg text-white border-white hover:bg-white hover:text-gray-900 inline-flex items-center justify-center group transition-all duration-300 min-w-[200px]"
-            >
-              <Play className="mr-2 w-5 h-5 group-hover:scale-110 transition-transform" />
-              View Capabilities
-            </motion.button>
+
           </motion.div>
 
           {/* Interactive Stats */}

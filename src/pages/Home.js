@@ -117,7 +117,7 @@ const Home = memo(() => {
 
   const stats = [
     { number: '15+', label: 'Years Experience', icon: Award },
-    { number: '200+', label: 'Projects Completed', icon: CheckCircle },
+    { number: '50+', label: 'Projects Completed', icon: CheckCircle },
     { number: '50+', label: 'Happy Clients', icon: Users },
     { number: '100+', label: 'Solutions Delivered', icon: Settings }
   ];
@@ -257,7 +257,7 @@ const Home = memo(() => {
             className="text-center mb-12 sm:mb-16 lg:mb-20"
           >
             <h2 className="text-display-lg text-gray-900 mb-4 sm:mb-6">
-              Our <span className="text-gradient">OEM Partners</span>
+              We <span className="text-gradient">Deals In</span>
             </h2>
             <p className="text-body-lg text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
               We partner with world-class manufacturers to bring you the best industrial solutions.
@@ -351,34 +351,34 @@ const Home = memo(() => {
           <div className="grid grid-1-2-4 grid-responsive">
             {partners.map((partner, index) => {
               return (
-                <motion.div
-                  key={partner.name}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="card p-4 sm:p-6 group"
-                  whileHover={{ 
-                    y: -15,
-                    scale: 1.02,
-                    boxShadow: "0 25px 50px rgba(0,0,0,0.15)"
-                  }}
-                >
-                  <motion.div 
-                    className="h-16 sm:h-20 bg-gray-100 rounded-lg mb-4 sm:mb-6 flex items-center justify-center group-hover:bg-primary-50 transition-colors duration-300"
-                    whileHover={{ 
-                      scale: 1.05,
-                      boxShadow: "0 10px 25px rgba(0,0,0,0.1)"
-                    }}
-                  >
-                    <span className="text-lg sm:text-2xl font-bold text-gray-400 group-hover:text-primary-500 transition-colors">
-                      {partner.name}
-                    </span>
-                  </motion.div>
+                                 <motion.div
+                   key={partner.name}
+                   initial={{ opacity: 0, y: 30 }}
+                   whileInView={{ opacity: 1, y: 0 }}
+                   transition={{ duration: 0.6, delay: index * 0.1 }}
+                   viewport={{ once: true }}
+                   className="card p-4 sm:p-6 group"
+                   whileHover={{ 
+                     y: -15,
+                     scale: 1.02,
+                     boxShadow: "0 25px 50px rgba(0,0,0,0.15)"
+                   }}
+                 >
+                   <motion.div 
+                     className="h-16 sm:h-20 bg-gray-100 rounded-lg mb-4 sm:mb-6 flex items-center justify-center group-hover:bg-primary-50 transition-colors duration-300"
+                     whileHover={{ 
+                       scale: 1.05,
+                       boxShadow: "0 10px 25px rgba(0,0,0,0.1)"
+                     }}
+                   >
+                     <span className="text-lg sm:text-2xl font-bold text-gray-400 group-hover:text-primary-500 transition-colors">
+                       {partner.name}
+                     </span>
+                   </motion.div>
                   
-                  <h3 className="text-lg sm:text-xl font-display font-semibold text-gray-900 mb-2">
-                    {partner.name}
-                  </h3>
+                                     <h3 className="text-lg sm:text-xl font-display font-semibold text-gray-900 mb-2">
+                     {partner.name}
+                   </h3>
                   
                   <p className="text-primary-600 font-medium mb-2 sm:mb-3 text-sm sm:text-base">
                     {partner.specialty}

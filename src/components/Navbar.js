@@ -86,30 +86,22 @@ const Navbar = React.memo(() => {
         <div className="flex items-center justify-between h-16 sm:h-18 lg:h-22">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 sm:space-x-4">
-            <motion.div
-              whileHover={{ scale: 1.1 }}
-              transition={{ duration: 0.3 }}
-              className={`w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-lg ${
-                isHomePage 
-                  ? 'bg-white/10 backdrop-blur-sm border border-white/20 p-1.5 sm:p-2' 
-                  : ''
-              }`}
-            >
-              <img 
-                src="/SRE_LOGO.png" 
-                alt="SRE Logo" 
-                className={`w-full h-full object-contain ${
-                  isHomePage 
-                    ? 'filter brightness-0 invert' 
-                    : ''
-                }`}
-              />
-            </motion.div>
-            <div className="flex flex-col">
-              <span className={`font-display font-bold text-base sm:text-lg lg:text-xl ${getLogoTextColor()}`}>
-                SHREE RADHE ENGINEERS
-              </span>
-            </div>
+                         <motion.div
+               whileHover={{ scale: 1.1 }}
+               transition={{ duration: 0.3 }}
+               className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-lg bg-white flex items-center justify-center p-0.5 sm:p-1"
+             >
+               <img 
+                 src="/SRE_LOGO.png" 
+                 alt="SRE Logo" 
+                 className="w-full h-full object-contain"
+               />
+             </motion.div>
+                         <div className="flex flex-col">
+               <span className={`font-display font-bold text-base sm:text-lg lg:text-xl ${getLogoTextColor()}`}>
+                 SHREE RADHE ENGINEERS
+               </span>
+             </div>
           </Link>
 
           {/* Desktop Navigation */}
