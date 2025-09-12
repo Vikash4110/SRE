@@ -26,7 +26,7 @@ const Home = memo(() => {
     {
       icon: Train,
       title: 'Trusted by Indian Railways',
-      description: 'Official supplier for over 100+ railway stations across India with 25+ years of proven reliability.',
+      description: 'Official supplier for over 100+ railway stations across India with 15+ years of proven reliability.',
       color: 'bg-blue-600'
     },
     {
@@ -44,7 +44,7 @@ const Home = memo(() => {
     {
       icon: Award,
       title: 'Excellence in Every Project',
-      description: 'Delivering superior quality solutions with 25+ years of experience and 98% client satisfaction rate.',
+      description: 'Delivering superior quality solutions with 15+ years of experience and 98% client satisfaction rate.',
       color: 'bg-primary-500'
     }
   ];
@@ -142,7 +142,7 @@ const Home = memo(() => {
             </h2>
             <p className="text-body-lg text-gray-600 max-w-3xl mx-auto px-4 sm:px-0">
               Trusted by Indian Railways and leading OEMs, we deliver premium industrial components 
-              with unmatched quality and reliability for over 25 years.
+              with unmatched quality and reliability for over 15 years.
             </p>
           </motion.div>
 

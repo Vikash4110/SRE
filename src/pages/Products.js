@@ -307,7 +307,7 @@ const Products = () => {
                 { number: '4', label: 'OEM Partners' },
                 { number: '9', label: 'Product Lines' },
                 { number: '100%', label: 'Certified' },
-                { number: '25+', label: 'Years Experience' }
+                { number: '15+', label: 'Years Experience' }
               ].map((stat, index) => (
                 <motion.div
                   key={stat.label}
