@@ -114,7 +114,7 @@ const highlights = [
     brand: 'Roxtec',
     title: 'Cable sealing that keeps water, fire & gas out',
     text: 'Modular EPDM cable transit and cutaway sealing systems for coaches, signalling rooms and substations — supply with installation support.',
-    image: '/images/products/roxtec/cable%20transit%20systems.png',
+    image: '/images/products/roxtec-rg-transit.jpg',
     logo: '/images/products/roxtec/logo-roxtec-color.png',
     tags: ['Cable Transit', 'Cutaway Sealing', 'CTS Kits'],
     accent: 'bg-blue-600',
@@ -123,7 +123,7 @@ const highlights = [
     brand: 'Danfoss',
     title: 'Pressure control for RMPU & LHB air-conditioning',
     text: 'Pressure transmitters, HP/LP cutout switches, KP79 over-heat protectors, filter driers and thermostatic expansion valves — genuine Danfoss make.',
-    image: '/images/products/danfoss/aks-3000-pressure-sensors.png',
+    image: '/images/products/danfoss-mbs-transmitter.jpg',
     logo: '/images/products/danfoss/Danfoss-Logo.svg',
     tags: ['Transmitters', 'KP79', 'Filter Driers', 'TXV'],
     accent: 'bg-red-600',
@@ -132,7 +132,7 @@ const highlights = [
     brand: 'Beck',
     title: 'Differential pressure switches & complete DPS sets',
     text: 'Precision differential pressure monitoring, plus ready-to-fit DPS heater sets with wire, Harting pins, SS tube and clamps.',
-    image: '/images/products/beck/differential%20pressure%20switch.png',
+    image: '/images/products/beck-930-switch.jpg',
     logo: '/images/products/beck/beck_logo.webp',
     tags: ['DPS Switches', 'DPS Heater Sets'],
     accent: 'bg-emerald-600',
@@ -141,7 +141,7 @@ const highlights = [
     brand: 'Daspass',
     title: 'Heating elements built for railway duty',
     text: 'M-type heaters and industrial heating elements for railway air-conditioning and equipment warming, supplied in bulk across India.',
-    image: '/images/products/daspass/heating%20element.png',
+    image: '/images/products/m-type-heater.jpg',
     logo: '/images/products/daspass/daspass_logo.avif',
     tags: ['M-Type Heaters', 'Heating Elements'],
     accent: 'bg-orange-600',
@@ -154,7 +154,7 @@ const moreProducts = [
   'HP / LP Cutout Switches',
   'Modular CTS Kits',
   'Copper Sockets',
-  'Coils & Railway Spares',
+  'Microcoils Coils',
 ];
 
 const services = [
@@ -330,7 +330,7 @@ const Hero = () => {
 };
 
 const Marquee = () => {
-  const items = ['Roxtec', 'Danfoss', 'Beck', 'Daspass', 'Indian Railways', 'Cable Sealing', 'Pressure Control', 'DPS Sets'];
+  const items = ['Roxtec', 'Danfoss', 'Beck', 'Daspass', 'Microcoils', 'Indian Railways', 'Cable Sealing', 'Pressure Control', 'DPS Sets'];
   const row = [...items, ...items];
   return (
     <div className="overflow-hidden border-y border-secondary-800 bg-secondary-950 py-4" aria-hidden="true">
@@ -514,7 +514,7 @@ const Home = memo(() => {
               to="/products"
               className="inline-flex items-center gap-2 rounded-full bg-secondary-950 px-6 py-3 font-semibold text-white transition hover:bg-secondary-800"
             >
-              All 18 Products <ArrowRight className="h-4 w-4" />
+              All 19 Products <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>
 

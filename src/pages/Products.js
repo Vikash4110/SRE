@@ -1,21 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Shield, 
-  Gauge, 
-  Zap, 
-  Thermometer,
-  CheckCircle,
-  ArrowRight,
-  Filter,
-  Search,
-  Award,
-  Train
-} from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Shield, Gauge, Zap, Thermometer, CheckCircle, ArrowRight, Filter, Search, Train } from 'lucide-react';
+import { ScrollProgress, PageHero, Marquee, Reveal, Counter, BigCTA } from '../components/ScrollKit';
 
 const Products = () => {
-  React.useEffect(() => { document.title = 'Roxtec, Danfoss, Beck & Daspass Products | Shree Radhe Engineers'; }, []);
+  useEffect(() => { document.title = 'Roxtec, Danfoss, Beck & Daspass Products | Shree Radhe Engineers'; }, []);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -50,7 +40,7 @@ const Products = () => {
         'Marine applications'
       ],
       tags: ['OEM Certified', 'Used in Indian Railways', 'Fire Rated'],
-      image: '/images/products/roxtec/cable%20transit%20systems.png',
+      image: '/images/products/roxtec-rg-transit.jpg',
       rating: 4.9,
       price: 'Contact for Quote'
     },
@@ -74,7 +64,7 @@ const Products = () => {
         'Cable management'
       ],
       tags: ['OEM Certified', 'Versatile', 'Chemical Resistant'],
-      image: '/images/products/roxtec/multi%20diameter%20seals.png',
+      image: '/images/products/roxtec-rm-module.jpg',
       rating: 4.8,
       price: 'Contact for Quote'
     },
@@ -100,7 +90,7 @@ const Products = () => {
         'Safety systems'
       ],
       tags: ['OEM Certified', 'High Precision', 'Railway Approved'],
-      image: '/images/products/danfoss/aks-3000-pressure-sensors.png',
+      image: '/images/products/danfoss-mbs-transmitter.jpg',
       rating: 4.9,
       price: 'Contact for Quote'
     },
@@ -124,7 +114,7 @@ const Products = () => {
         'Safety interlocks'
       ],
       tags: ['OEM Certified', 'Reliable', 'Industrial Grade'],
-      image: '/images/products/danfoss/pressure%20switches.png',
+      image: '/images/products/danfoss-rt-switch.jpg',
       rating: 4.7,
       price: 'Contact for Quote'
     },
@@ -150,7 +140,7 @@ const Products = () => {
         'System protection'
       ],
       tags: ['OEM Certified', 'High Sensitivity', 'Compact'],
-      image: '/images/products/beck/differential%20pressure%20switch.png',
+      image: '/images/products/beck-930-switch.jpg',
       rating: 4.8,
       price: 'Contact for Quote'
     },
@@ -176,7 +166,7 @@ const Products = () => {
         'Industrial cooling'
       ],
       tags: ['OEM Certified', 'High Capacity', 'Adjustable'],
-      image: '/images/products/danfoss/Thermostatic%20expansion%20valve.png',
+      image: '/images/products/danfoss-068u2075-txv.jpg',
       rating: 4.9,
       price: 'Contact for Quote'
     },
@@ -200,7 +190,7 @@ const Products = () => {
         'Commercial cooling'
       ],
       tags: ['OEM Certified', 'High Capacity', 'Copper Built'],
-      image: '/images/products/danfoss/Hermetic%20filter%20drier.png',
+      image: '/images/products/danfoss-dcl-filter.jpg',
       rating: 4.8,
       price: 'Contact for Quote'
     },
@@ -226,7 +216,7 @@ const Products = () => {
         'Temperature control'
       ],
       tags: ['OEM Certified', 'Energy Efficient', 'Custom Available'],
-      image: '/images/products/daspass/heating%20element.png',
+      image: '/images/products/industrial-heater.jpg',
       rating: 4.7,
       price: 'Contact for Quote'
     },
@@ -250,20 +240,20 @@ const Products = () => {
         'Equipment protection'
       ],
       tags: ['OEM Certified', 'Railway Certified', 'Weather Resistant'],
-      image: '/images/products/daspass/railway%20heating%20system.png',
+      image: '/images/products/railway-heater.jpg',
       rating: 4.9,
       price: 'Contact for Quote'
     }    ,
-    { id: 10, category: 'danfoss', brand: 'Danfoss', name: 'KP79 Over-Heat Protector', model: 'KP79', description: 'Over-heat protection thermostat for railway RMPU and air-conditioning compressors.', features: ['Compressor over-heat protection','Railway RMPU application','Genuine Danfoss make'], applications: ['RMPU AC coaches','Compressor protection'], tags: ['Danfoss','Railway'], image: '/images/products/danfoss/pressure%20switches.png', rating: 0, price: 'Contact for Quote' },
-    { id: 11, category: 'danfoss', brand: 'Danfoss', name: 'HP / LP Pressure Cutout Switches', model: 'KP1 / KP5 / ACB Series', description: 'High and low pressure cutout switches for LHB and RMPU air-conditioning systems.', features: ['HP and LP variants','LHB coach application','Adjustable settings'], applications: ['LHB coaches','RMPU AC'], tags: ['Danfoss','Railway'], image: '/images/products/danfoss/pressure%20switches.png', rating: 0, price: 'Contact for Quote' },
-    { id: 12, category: 'danfoss', brand: 'Danfoss', name: 'Eliminator Filter Drier', model: '164S', description: 'Eliminator hermetic filter drier for railway air-conditioning and refrigeration circuits.', features: ['Moisture and acid removal','Hermetic construction','Railway AC application'], applications: ['RMPU AC','Refrigeration'], tags: ['Danfoss','Filter Drier'], image: '/images/products/danfoss/Hermetic%20filter%20drier.png', rating: 0, price: 'Contact for Quote' },
-    { id: 13, category: 'roxtec', brand: 'Roxtec', name: 'Cutaway Sealing System', model: 'EPDM Cutaway Sealing', description: 'Modular EPDM cutaway sealing for railway coach cable entries, supply and installation.', features: ['EPDM modules','Supply and installation','Coach cable sealing'], applications: ['LHB coaches','ICF / RCF coaches'], tags: ['Roxtec','Installation'], image: '/images/products/roxtec/cable%20transit%20systems.png', rating: 0, price: 'Contact for Quote' },
-    { id: 14, category: 'roxtec', brand: 'Roxtec', name: 'Modular CTS Kit', model: 'CTS / SSK Kit', description: 'Modular cable transit sealing kits for signalling, telecom and electrical installations.', features: ['Modular EPDM sealing','Multi-diameter cables','Fire, water and gas tight'], applications: ['Signalling rooms','Electrical panels','Substations'], tags: ['Roxtec','Cable Transit'], image: '/images/products/roxtec/multi%20diameter%20seals.png', rating: 0, price: 'Contact for Quote' },
-    { id: 15, category: 'railway', brand: 'SRE', name: 'DPS Heater Sets', model: 'Differential Pressure Switch Set', description: 'Complete DPS heater sets with switch, wire, Harting pins, SS tube and clamps for railway coaches.', features: ['Complete ready-to-fit set','SS tube and Harting pins included','Supplied to zonal railways'], applications: ['LHB coaches','RMPU AC'], tags: ['Railway','Complete Set'], image: '/images/products/beck/differential%20pressure%20switch.png', rating: 0, price: 'Contact for Quote' },
-    { id: 16, category: 'railway', brand: 'Biyar Rubbers', name: 'Anti-Vibration Mounting Pads', model: 'AVM Pads', description: 'Anti-vibration mounting pads for railway equipment and coach installations.', features: ['Vibration isolation','Railway specification supply','Bulk quantities'], applications: ['Coach equipment','DG sets','Compressors'], tags: ['Railway','AVM'], image: '/images/products/daspass/railway%20heating%20system.png', rating: 0, price: 'Contact for Quote' },
-    { id: 17, category: 'daspass', brand: 'Daspass', name: 'M-Type Heaters', model: 'M-Type', description: 'M-type heater elements for railway air-conditioning and industrial heating.', features: ['Railway AC application','Uniform heating','Bulk supply'], applications: ['RMPU AC','Industrial heating'], tags: ['Daspass','Railway'], image: '/images/products/daspass/heating%20element.png', rating: 0, price: 'Contact for Quote' },
-    { id: 18, category: 'railway', brand: 'SRE', name: 'Copper Sockets & Coils', model: 'Railway Spares', description: 'Copper sockets, coils and allied railway electrical spares against specification and drawing.', features: ['Against drawing / specification','Railway spares','PAN-India supply'], applications: ['Workshops','Production units'], tags: ['Railway Spares'], image: '/images/products/danfoss/aks-3000-pressure-sensors.png', rating: 0, price: 'Contact for Quote' }
-
+    { id: 10, category: 'danfoss', brand: 'Danfoss', name: 'KP79 Over-Heat Protector', model: 'KP79', description: 'Over-heat protection thermostat for railway RMPU and air-conditioning compressors.', features: ['Compressor over-heat protection','Railway RMPU application','Genuine Danfoss make'], applications: ['RMPU AC coaches','Compressor protection'], tags: ['Danfoss','Railway'], image: '/images/products/danfoss-kp79.jpg', rating: 0, price: 'Contact for Quote' },
+    { id: 11, category: 'danfoss', brand: 'Danfoss', name: 'HP / LP Pressure Cutout Switches', model: 'KP1 / KP5 / ACB Series', description: 'High and low pressure cutout switches for LHB and RMPU air-conditioning systems.', features: ['HP and LP variants','LHB coach application','Adjustable settings'], applications: ['LHB coaches','RMPU AC'], tags: ['Danfoss','Railway'], image: '/images/products/danfoss-kp1-switch.jpg', rating: 0, price: 'Contact for Quote' },
+    { id: 12, category: 'danfoss', brand: 'Danfoss', name: 'Eliminator Filter Drier', model: '164S', description: 'Eliminator hermetic filter drier for railway air-conditioning and refrigeration circuits.', features: ['Moisture and acid removal','Hermetic construction','Railway AC application'], applications: ['RMPU AC','Refrigeration'], tags: ['Danfoss','Filter Drier'], image: '/images/products/danfoss-164s-eliminator.webp', rating: 0, price: 'Contact for Quote' },
+    { id: 13, category: 'roxtec', brand: 'Roxtec', name: 'Cutaway Sealing System', model: 'EPDM Cutaway Sealing', description: 'Modular EPDM cutaway sealing for railway coach cable entries, supply and installation.', features: ['EPDM modules','Supply and installation','Coach cable sealing'], applications: ['LHB coaches','ICF / RCF coaches'], tags: ['Roxtec','Installation'], image: '/images/products/roxtec-cutaway.jpg', rating: 0, price: 'Contact for Quote' },
+    { id: 14, category: 'roxtec', brand: 'Roxtec', name: 'Modular CTS Kit', model: 'CTS / SSK Kit', description: 'Modular cable transit sealing kits for signalling, telecom and electrical installations.', features: ['Modular EPDM sealing','Multi-diameter cables','Fire, water and gas tight'], applications: ['Signalling rooms','Electrical panels','Substations'], tags: ['Roxtec','Cable Transit'], image: '/images/products/roxtec-cts-kit.jpg', rating: 0, price: 'Contact for Quote' },
+    { id: 15, category: 'railway', brand: 'SRE', name: 'DPS Heater Sets', model: 'Differential Pressure Switch Set', description: 'Complete DPS heater sets with switch, wire, Harting pins, SS tube and clamps for railway coaches.', features: ['Complete ready-to-fit set','SS tube and Harting pins included','Supplied to zonal railways'], applications: ['LHB coaches','RMPU AC'], tags: ['Railway','Complete Set'], image: '/images/products/dps-heater-set.jpg', rating: 0, price: 'Contact for Quote' },
+    { id: 16, category: 'railway', brand: 'Biyar Rubbers', name: 'Anti-Vibration Mounting Pads', model: 'AVM Pads', description: 'Anti-vibration mounting pads for railway equipment and coach installations.', features: ['Vibration isolation','Railway specification supply','Bulk quantities'], applications: ['Coach equipment','DG sets','Compressors'], tags: ['Railway','AVM'], image: '/images/products/avm-pad.jpg', rating: 0, price: 'Contact for Quote' },
+    { id: 17, category: 'daspass', brand: 'Daspass', name: 'M-Type Heaters', model: 'M-Type', description: 'M-type heater elements for railway air-conditioning and industrial heating.', features: ['Railway AC application','Uniform heating','Bulk supply'], applications: ['RMPU AC','Industrial heating'], tags: ['Daspass','Railway'], image: '/images/products/m-type-heater.jpg', rating: 0, price: 'Contact for Quote' },
+    { id: 18, category: 'railway', brand: 'Standard', name: 'Copper Sockets', model: 'Railway Spares', description: 'Standard copper sockets and allied railway electrical spares against specification and drawing.', features: ['Standard product','Against drawing / specification','PAN-India supply'], applications: ['Workshops','Production units'], tags: ['Railway Spares'], image: '/images/products/copper-socket.jpg', rating: 0, price: 'Contact for Quote' },
+    { id: 19, category: 'railway', brand: 'Microcoils', name: 'Coils', model: 'Railway / Industrial Coils', description: 'Solenoid and industrial coils for railway and electrical applications against specification and drawing.', features: ['Against drawing / specification','Railway application','PAN-India supply'], applications: ['Workshops','Production units','Control panels'], tags: ['Railway Spares','Coils'], image: '/images/products/coil.jpg', rating: 0, price: 'Contact for Quote' }
   ];
 
   const filteredProducts = products.filter(product => {
@@ -274,283 +264,134 @@ const Products = () => {
     return matchesCategory && matchesSearch;
   });
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 }
-    }
-  };
+  const reduce = useReducedMotion();
+  const stats = [
+    { value: 8, suffix: '+', label: 'OEM Partners' },
+    { value: 19, suffix: '', label: 'Product Lines' },
+    { value: 100, suffix: '%', label: 'Certified' },
+    { value: 15, suffix: '+', label: 'Years Experience' },
+  ];
 
   return (
-    <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="section-padding-lg bg-gradient-to-br from-secondary-900 via-secondary-800 to-secondary-900 text-white">
-        <div className="container-narrow">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center space-content"
-          >
-            <h1 className="text-display-xl mb-6 sm:mb-8">
-              Products & <span className="text-gradient">Services</span>
-            </h1>
-            <p className="text-body-xl text-gray-300 leading-relaxed mb-8 sm:mb-12 px-4 sm:px-0">
-              Discover our comprehensive range of premium industrial solutions from world-class OEM partners.
-            </p>
-            
-            {/* Stats */}
-            <div className="grid grid-2-4 grid-responsive max-w-2xl mx-auto">
-              {[
-                { number: '4', label: 'OEM Partners' },
-                { number: '18', label: 'Product Lines' },
-                { number: '100%', label: 'Certified' },
-                { number: '15+', label: 'Years Experience' }
-              ].map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
-                  className="text-center p-2"
-                >
-                  <div className="text-xl sm:text-2xl md:text-3xl font-bold text-primary-400 mb-1">
-                    {stat.number}
-                  </div>
-                  <div className="text-xs sm:text-sm text-gray-400">{stat.label}</div>
-                </motion.div>
-              ))}
+    <div className="overflow-x-clip bg-white text-left">
+      <ScrollProgress />
+      <PageHero eyebrow="Products & Services"
+        lines={['Scroll', 'the', 'range.']}
+        sub="19 product lines from world-class OEM partners — Roxtec cable sealing, Danfoss pressure control, Beck switches, Daspass heaters and railway components.">
+        <div className="grid max-w-2xl grid-cols-4 gap-4">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <div className="font-display text-3xl font-extrabold text-primary-400 sm:text-4xl">
+                <Counter value={stat.value} suffix={stat.suffix} />
+              </div>
+              <div className="mt-1 text-xs font-medium text-gray-300 sm:text-sm">{stat.label}</div>
             </div>
-          </motion.div>
+          ))}
         </div>
-      </section>
+      </PageHero>
+      <Marquee />
 
-      {/* Filters Section */}
-      <section className="section-padding-sm bg-white border-b">
-        <div className="container-custom">
-          <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 items-center justify-between">
-            {/* Search */}
-            <div className="relative w-full lg:flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 sm:w-5 sm:h-5" />
-              <input
-                type="text"
-                placeholder="Search products..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 sm:pl-10 pr-4 py-2 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm sm:text-base"
-              />
-            </div>
-
-            {/* Category Filters */}
-            <div className="flex flex-wrap gap-2 justify-center lg:justify-end">
-              {categories.map((category) => (
-                <motion.button
-                  key={category.id}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 rounded-lg font-medium transition-all duration-300 text-xs sm:text-sm ${
-                    selectedCategory === category.id
-                      ? 'bg-primary-500 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                >
-                  <category.icon className="w-3 h-3 sm:w-4 sm:h-4" />
-                  <span className="hidden xs:inline">{category.name}</span>
-                  <span className="xs:hidden">{category.name.split(' ')[0]}</span>
-                </motion.button>
-              ))}
-            </div>
+      {/* Sticky filter bar */}
+      <section className="sticky top-16 z-40 border-b border-gray-100 bg-white/90 backdrop-blur">
+        <div className="container-custom flex flex-col items-center justify-between gap-4 py-4 lg:flex-row">
+          <div className="relative w-full shrink-0 sm:w-72">
+            <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+            <input type="text" placeholder="Search products, brands, models..." value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full rounded-full border border-gray-200 bg-gray-50 py-3 pl-12 pr-4 text-sm outline-none transition focus:border-primary-400 focus:bg-white focus:ring-4 focus:ring-primary-100 sm:text-base" />
+          </div>
+          <div className="flex flex-wrap justify-center gap-2 lg:justify-end">
+            {categories.map((category) => (
+              <motion.button key={category.id} whileHover={reduce ? undefined : { scale: 1.05 }} whileTap={reduce ? undefined : { scale: 0.95 }}
+                onClick={() => setSelectedCategory(category.id)}
+                className={`flex items-center gap-2 rounded-full px-3.5 py-2.5 text-xs font-semibold transition sm:text-sm ${
+                  selectedCategory === category.id ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/30' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
+                <category.icon className="h-4 w-4" />
+                <span>{category.name}</span>
+              </motion.button>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Products Grid */}
-      <section className="section-padding bg-gradient-to-br from-gray-50 to-gray-100">
+      <section className="bg-gradient-to-b from-white via-orange-50/60 to-white px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="container-custom">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={selectedCategory + searchTerm}
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-              className="grid grid-1-2-3 grid-responsive gap-6 sm:gap-8"
-            >
-              {filteredProducts.map((product) => (
-                <motion.div
-                  key={product.id}
-                  variants={cardVariants}
-                  layout
-                  className="card overflow-hidden group bg-white shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-primary-200 hover:-translate-y-1"
-                >
-                  {/* Product Image */}
-                  <div className="relative h-44 sm:h-52 bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
-                    <img
-                      src={product.image}
-                      alt={`${product.brand} ${product.name}`}
-                      className="w-full h-full object-contain transition-all duration-300 group-hover:scale-110 p-2"
-                      onError={(e) => {
-                        // Fallback to gradient background if image fails to load
-                        console.log(`Image failed to load: ${product.image}`);
-                        e.target.style.display = 'none';
-                        e.target.nextSibling.style.display = 'flex';
-                      }}
-                      onLoad={() => {
-                        console.log(`Image loaded successfully: ${product.image}`);
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center" style={{display: 'none'}}>
-                      <div className="text-center">
-                        <div className="text-2xl sm:text-3xl font-bold text-white mb-2">{product.brand}</div>
-                        <div className="text-sm sm:text-base text-primary-100">{product.name}</div>
-                      </div>
-                    </div>
-                    
-                    {/* Tags Overlay */}
-                    <div className="absolute top-2 sm:top-4 left-2 sm:left-4 space-y-1 sm:space-y-2">
+          <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-display text-sm font-bold uppercase tracking-[0.25em] text-primary-600">Catalogue</p>
+              <h2 className="mt-2 font-display text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                {filteredProducts.length} product{filteredProducts.length === 1 ? '' : 's'}
+              </h2>
+            </div>
+            <p className="text-sm text-gray-500">Tap Get Quote — product name pre-fills in the form.</p>
+          </Reveal>
+
+          <AnimatePresence mode="popLayout">
+            <motion.div key={selectedCategory + searchTerm} layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredProducts.map((product, i) => (
+                <motion.article key={product.id} layout
+                  initial={reduce ? false : { opacity: 0, y: 44 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={reduce ? undefined : { y: -8 }}
+                  className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-100 transition-shadow hover:shadow-2xl">
+                  <div className="relative h-52 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100">
+                    <img src={product.image} alt={`${product.brand} ${product.name}`} loading="lazy"
+                      className="h-full w-full object-contain p-4 transition duration-700 group-hover:scale-110" />
+                    <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                       {product.tags.slice(0, 2).map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-block px-2 py-1 bg-white/95 text-xs font-medium text-gray-800 rounded-full shadow-sm"
-                        >
-                          {tag}
-                        </span>
+                        <span key={tag} className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-gray-800 shadow-sm">{tag}</span>
                       ))}
                     </div>
+                    <span className="absolute bottom-3 right-3 rounded-full bg-secondary-950/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">{product.model}</span>
                   </div>
-
-                  {/* Product Info */}
-                  <div className="p-4 sm:p-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs sm:text-sm font-semibold text-primary-600 bg-primary-50 px-2 py-1 rounded-full">{product.brand}</span>
-                      <span className="text-xs text-gray-500 font-mono bg-gray-100 px-2 py-1 rounded">{product.model}</span>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="w-fit rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-700 ring-1 ring-primary-100">{product.brand}</span>
+                    <h3 className="mt-3 font-display text-xl font-bold leading-snug text-gray-900 transition group-hover:text-primary-600">{product.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-600">{product.description}</p>
+                    <div className="mt-4 space-y-1.5">
+                      {product.features.slice(0, 3).map((feature) => (
+                        <p key={feature} className="flex items-start gap-2 text-xs text-gray-600">
+                          <CheckCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-500" />{feature}
+                        </p>
+                      ))}
                     </div>
-
-                    <h3 className="text-lg sm:text-xl font-display font-semibold text-gray-900 mb-3 group-hover:text-primary-600 transition-colors line-clamp-2">
-                      {product.name}
-                    </h3>
-
-                    <p className="text-gray-600 text-xs sm:text-sm mb-4 leading-relaxed line-clamp-3">
-                      {product.description}
-                    </p>
-
-                    {/* Key Features */}
-                    <div className="mb-4">
-                      <h4 className="text-xs sm:text-sm font-semibold text-gray-900 mb-2 flex items-center">
-                        <CheckCircle className="w-3 h-3 text-green-500 mr-1" />
-                        Key Features:
-                      </h4>
-                      <div className="space-y-1.5">
-                        {product.features.slice(0, 3).map((feature, index) => (
-                          <div key={index} className="flex items-start space-x-2">
-                            <div className="w-1.5 h-1.5 bg-primary-400 rounded-full mt-1.5 flex-shrink-0"></div>
-                            <span className="text-xs text-gray-600 leading-relaxed">{feature}</span>
-                          </div>
-                        ))}
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {product.applications.slice(0, 3).map((app) => (
+                        <span key={app} className="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-[11px] font-medium text-gray-600">{app}</span>
+                      ))}
+                    </div>
+                    <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-5 [margin-top:auto]">
+                      <div className="pt-1">
+                        <span className="block text-[11px] uppercase tracking-wider text-gray-400">Price</span>
+                        <span className="text-sm font-bold text-gray-900">{product.price}</span>
                       </div>
+                      <Link to={`/quote?product=${encodeURIComponent(product.brand + ' ' + product.name + ' (' + product.model + ')')}`}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-primary-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary-500/25 transition hover:bg-primary-600">
+                        Get Quote <ArrowRight className="h-4 w-4" />
+                      </Link>
                     </div>
-
-                    {/* Applications */}
-                    <div className="mb-5">
-                      <h4 className="text-xs sm:text-sm font-semibold text-gray-900 mb-2">Applications:</h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {product.applications.slice(0, 3).map((app, index) => (
-                          <span
-                            key={index}
-                            className="px-2.5 py-1 bg-gray-50 text-xs text-gray-600 rounded-md border border-gray-200"
-                          >
-                            {app}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                                         {/* Price and CTA */}
-                     <div className="pt-4 border-t border-gray-100">
-                       <div className="flex items-center justify-between">
-                         <div>
-                           <span className="text-xs text-gray-500">Price:</span>
-                           <div className="font-semibold text-gray-900 text-sm sm:text-base">{product.price}</div>
-                         </div>
-                         
-                         <Link to="/quote">
-                           <motion.button
-                             whileHover={{ scale: 1.05 }}
-                             whileTap={{ scale: 0.95 }}
-                             className="px-3 py-2 bg-primary-500 text-white text-xs font-medium rounded-lg hover:bg-primary-600 transition-all duration-300 flex items-center space-x-1 shadow-sm hover:shadow-md"
-                           >
-                             <span>Get Quote</span>
-                             <ArrowRight className="w-3 h-3" />
-                           </motion.button>
-                         </Link>
-                       </div>
-                     </div>
                   </div>
-                </motion.div>
+                </motion.article>
               ))}
             </motion.div>
           </AnimatePresence>
 
-          {/* No Results */}
           {filteredProducts.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center py-12 sm:py-16"
-            >
-              <Filter className="w-12 h-12 sm:w-16 sm:h-16 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">No products found</h3>
-              <p className="text-sm sm:text-base text-gray-600">Try adjusting your search or filter criteria.</p>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-20 text-center">
+              <Filter className="mx-auto mb-4 h-14 w-14 text-gray-300" />
+              <h3 className="font-display text-xl font-bold text-gray-900">No products found</h3>
+              <p className="mt-2 text-gray-600">Try adjusting your search or filter criteria.</p>
+              <button onClick={() => { setSearchTerm(''); setSelectedCategory('all'); }}
+                className="mt-6 rounded-full bg-secondary-950 px-6 py-3 font-semibold text-white">Show all 19 products</button>
             </motion.div>
           )}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="section-padding bg-primary-500 text-white">
-        <div className="container-narrow">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center space-content"
-          >
-            <Award className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 opacity-80" />
-            <h2 className="text-display-md mb-4 sm:mb-6">
-              Need Custom Solutions?
-            </h2>
-            <p className="text-body-lg text-primary-100 mb-6 sm:mb-8 leading-relaxed px-4 sm:px-0">
-              Our technical experts can help you find the perfect industrial solution for your specific requirements. 
-              Contact us for personalized recommendations and competitive pricing.
-            </p>
-            <div className="flex flex-col xs:flex-row gap-4 justify-center px-4 sm:px-0">
-              <Link to="/quote">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-white text-primary-600 hover:bg-gray-100 font-semibold py-3 px-6 sm:py-4 sm:px-8 rounded-lg transition-all duration-300 inline-flex items-center justify-center group min-w-[160px]"
-                >
-                  Request Quote
-                  <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
-                </motion.button>
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <BigCTA title="Need a custom solution?" text="Our technical experts can help you find the right industrial solution for your specification — send the requirement and we will quote." />
     </div>
   );
 };
